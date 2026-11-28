@@ -212,8 +212,6 @@ esbuild の代わりに Oxc Minifier が JavaScript のミニファイに使用�
 
 ミニファイの動作を制御するために `esbuild.minify*` オプションを使用していた場合、代わりに `build.rolldownOptions.output.minify` を使用できます。`esbuild.drop` オプションを使用していた場合、代わりに [`build.rolldownOptions.output.minify.compress.drop*` オプション](https://oxc.rs/docs/guide/usage/minifier/dead-code-elimination)を使用できます。
 
-プロパティマングリングおよび関連オプション（[`mangleProps`、`reserveProps`、`mangleQuoted`、`mangleCache`](https://esbuild.github.io/api/#mangle-props)）は Oxc でサポートされていません。これらのオプションが必要な場合は、[oxc-project/oxc#15375](https://github.com/oxc-project/oxc/issues/15375) を参照してください。
-
 esbuild と Oxc Minifier はソースコードについてわずかに異なる仮定をします。ミニファイアがコードの破損を引き起こしていると思われる場合、これらの仮定をここで比較できます:
 
 - [esbuild ミニファイの仮定](https://esbuild.github.io/api/#minify-considerations)
@@ -370,7 +368,6 @@ const plugin = {
   - `shouldTransformCachedModule` フック（[rolldown#4389](https://github.com/rolldown/rolldown/issues/4389)）
   - `resolveImportMeta` フック（[rolldown#1010](https://github.com/rolldown/rolldown/issues/1010)）
   - `renderDynamicImport` フック（[rolldown#4532](https://github.com/rolldown/rolldown/issues/4532)）
-  - `resolveFileUrl` フック
 - `parseAst` / `parseAstAsync` 関数は、より多くの機能を持つ `parseSync` / `parse` 関数に置き換えられ、非推奨となりました。
 - コメントは `renderChunk` フックの後ではなく、前に削除されるようになりました
 - [こちら](https://rolldown.rs/reference/OutputOptions.comments)に記載されているもの以外のコメントは移動されます。一方 Rollup は、隣接するコードが削除された場合にのみコメントを削除します
