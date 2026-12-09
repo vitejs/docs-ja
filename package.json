@@ -8,12 +8,12 @@
     "lint": "textlint --format pretty-error \"**/*.md\""
   },
   "devDependencies": {
-    "@iconify/vue": "^5.0.5",
+    "@iconify/vue": "^5.0.6",
     "@shikijs/vitepress-twoslash": "^4.6.0",
     "@type-challenges/utils": "^0.1.1",
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.2",
-    "@voidzero-dev/vitepress-theme": "^5.0.7",
+    "@voidzero-dev/vitepress-theme": "^5.1.1",
     "feed": "^6.0.0",
     "lint-staged": "^17.6.2",
     "textlint": "^13.4.1",
@@ -21,13 +21,13 @@
     "textlint-filter-rule-comments": "^1.2.2",
     "textlint-rule-preset-vuejs-jp": "git+https://github.com/vuejs-jp/textlint-rule-preset-vuejs-jp.git",
     "typescript": "~6.0.3",
-    "vite": "8.4.0-beta.1",
+    "vite": "8.4.1",
     "vitepress": "^2.0.0-alpha.21",
     "vitepress-plugin-graphviz": "^0.1.0",
     "vitepress-plugin-group-icons": "^1.8.2",
     "vitepress-plugin-llms": "^1.15.0",
-    "vue": "^3.5.46",
-    "vue-tsc": "^3.3.14",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.0",
     "yorkie": "^2.0.0"
   },
   "gitHooks": {
@@ -36,5 +36,5 @@
   "lint-staged": {
     "*.md": "textlint --format pretty-error"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.26.0"
 }
