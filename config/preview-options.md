@@ -94,5 +94,6 @@ TLS + HTTP/2 を有効にします。
 ## preview.headers
 
 - **型:** `OutgoingHttpHeaders`
+- **デフォルト:** [`server.headers`](./server-options#server-headers)
 
 サーバーのレスポンスヘッダーを指定します。
