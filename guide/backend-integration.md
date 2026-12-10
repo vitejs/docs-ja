@@ -27,7 +27,7 @@
    })
    ```
 
-   [module preload polyfill](/config/build-options.md#build-polyfillmodulepreload) を無効にしていない場合は、エントリーで Polyfill をインポートする必要があります。
+   [module preload polyfill](/config/build-options.md#build-modulepreload) を無効にしていない場合は、エントリーで Polyfill をインポートする必要があります。
 
    ```js
    // アプリのエントリーの先頭に追加
