@@ -473,7 +473,7 @@ export default defineConfig({
 - **型:** `false | (sourcePath: string, sourcemapPath: string) => boolean`
 - **デフォルト:** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`
 
-サーバーのソースマップにあるソースファイルを無視するかどうか。[`x_google_ignoreList` ソースマップ拡張](https://developer.chrome.com/articles/x-google-ignore-list/)を設定するため使用されます。
+サーバーのソースマップにあるソースファイルを無視するかどうか。ソースマップの `ignoreList` フィールド（以前は [`x_google_ignoreList` ソースマップ拡張](https://developer.chrome.com/articles/x-google-ignore-list/)と呼ばれていました）を設定するため使用されます。
 
 `server.sourcemapIgnoreList` は、開発サーバーの [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList) に相当します。2 つの設定オプションの違いは、Rolldown の関数が `sourcePath` の相対パスで呼び出されるのに対して、`server.sourcemapIgnoreList` は絶対パスで呼び出されることです。開発中、ほとんどのモジュールはマップとソースが同じフォルダーにあるため、`sourcePath` の相対パスはファイル名そのものになります。このような場合、代わりに絶対パスを使用するのが便利です。
 
