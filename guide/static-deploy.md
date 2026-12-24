@@ -51,7 +51,7 @@ $ npm run build
 
 デフォルトでは、ビルド結果は `dist` に置かれます。この `dist` フォルダーを、お好みのプラットフォームにデプロイします。
 
-## アプリをローカルでテストする
+### アプリをローカルでテストする
 
 アプリをビルドしたら、`npm run preview` コマンドを実行し、ローカルでテストします。
 
@@ -87,7 +87,7 @@ $ npm run preview
 
    リポジトリーで **Settings → Pages** に移動します。**Build and deployment** の下にある **Source** ドロップダウンを開き、**GitHub Actions** を選択します。
 
-   Vite はデプロイにビルドステップが必要なため、GitHub は GitHub Actions の [ワークフロー](https://docs.github.com/ja/actions/about-github-actions/understanding-github-actions)を使用してサイトをデプロイするようになります。
+   Vite はデプロイにビルドステップが必要なため、GitHub は GitHub Actions の [ワークフロー](https://docs.github.com/ja/actions/concepts/workflows-and-actions/workflows)を使用してサイトをデプロイするようになります。
 
 3. **ワークフローを作成**
 

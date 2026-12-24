@@ -36,7 +36,7 @@ Vite の内部および公式プラグインは、幅広いエコシステムと
 
 インポートパスの解決は、最悪のケースが頻繁に発生するとコストがかかる操作になる可能性があります。たとえば、Vite は [`resolve.extensions`](/config/shared-options.md#resolve-extensions) オプションを使用してインポートパスを「推測」することをサポートしており、デフォルトでは `['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json']` に設定されています。
 
-`./Component` を `import './Component'` としてインポートしようとすると、Vite は次の手順で解決します。
+`./Component.jsx` を `import './Component'` としてインポートしようとすると、Vite は次の手順で解決します。
 
 1. `./Component` が存在するかどうかを確認、存在しない。
 2. `./Component.mjs` が存在するかどうかを確認、存在しない。

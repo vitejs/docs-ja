@@ -191,7 +191,7 @@ npm add -D esbuild
 - **型:** `{ entry?: string | string[] | { [entryAlias: string]: string }, name?: string, formats?: ('es' | 'cjs' | 'umd' | 'iife')[], fileName?: string | ((format: ModuleFormat, entryName: string) => string), cssFileName?: string }`
 - **関連:** [ライブラリーモード](/guide/build#library-mode)
 
-ライブラリーとしてビルドします。`entry` はデフォルトでトップレベルの [`input`](/config/shared-options#input) オプションになり、ライブラリーではエントリーとして HTML を使用できないため、どちらか一方が必要です。`name` は公開されているグローバル変数で、`formats` に `'umd'` や `'iife'` が含まれている場合に必要です。
+ライブラリーとしてビルドします。`entry` はデフォルトでトップレベルの [`input`](/config/shared-options#input) オプションになり、ライブラリーではエントリーとして HTML を使用できないため、どちらか一方が必要です。`name` は公開されているグローバル変数で、`formats` に `'umd'` や `'iife'` が含まれている場合に必要です。`formats` のデフォルトは `['es', 'umd']` で、複数のエントリーを使用する場合は `['es', 'cjs']` です。
 
 `fileName` はパッケージファイルの出力名で、デフォルトでは `package.json` の `"name"` となります。 また、`format` と `entryName` を引数として受け取り、ファイル名を返す関数として定義することもできます。
 
