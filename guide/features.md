@@ -89,7 +89,7 @@ TypeScript ターゲットが `ES2022` 以降（`ESNext` を含む）の場合�
 
 Vite は [esbuild](https://esbuild.github.io/) と同じ動作に従い、`tsconfig.json` 内の `target` の値を無視します。
 
-開発中に target を指定するには [`oxc.target`](/config/shared-options.html#oxc) オプションを使用することができ、トランスパイルを最小限に抑えるためにデフォルトで `esnext` に設定されます。ビルドでは、[`build.target`](/config/build-options.html#build-target) オプションが優先され、必要に応じて設定することができます。
+開発中に target を指定するには [`oxc.target`](/config/shared-options.html#oxc) オプションを使用することができ、トランスパイルを最小限に抑えるためにデフォルトで `esnext` に設定されます。ビルドでは、[`build.target`](/config/build-options.html#build-target) オプションが `oxc.target` よりも優先され、必要に応じて設定することができます。
 
 #### `emitDecoratorMetadata`
 
@@ -105,7 +105,7 @@ Vite は [esbuild](https://esbuild.github.io/) と同じ動作に従い、`tscon
 
 この機能にはパフォーマンスコストがあり、[TypeScript チームはこのオプションを外部ツールの動作を変えるために使用することを推奨していない](https://www.typescriptlang.org/tsconfig/#paths:~:text=Note%20that%20this%20feature%20does%20not%20change%20how%20import%20paths%20are%20emitted%20by%20tsc%2C%20so%20paths%20should%20only%20be%20used%20to%20inform%20TypeScript%20that%20another%20tool%20has%20this%20mapping%20and%20will%20use%20it%20at%20runtime%20or%20when%20bundling.)ことに注意してください。
 
-### ビルド結果に影響するその他のコンパイラーオプション
+#### ビルド結果に影響するその他のコンパイラーオプション
 
 - [`extends`](https://www.typescriptlang.org/tsconfig#extends)
 - [`importsNotUsedAsValues`](https://www.typescriptlang.org/tsconfig#importsNotUsedAsValues)

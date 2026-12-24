@@ -85,7 +85,7 @@ TLS + HTTP/2 を有効にします。この値は `https.createServer()` に渡�
 
 - **型:** `boolean | string`
 
-サーバー起動時に自動的にブラウザーでアプリを開きます。値が文字列の場合、URL のパス名として使用されます。もしあなたの好きなブラウザーでアプリを開きたい場合、環境変数 `process.env.BROWSER`（例: `firefox`）を定義できます。詳細は [`open` パッケージ](https://github.com/sindresorhus/open#app) をご覧ください。また、`process.env.BROWSER_ARGS` を設定して、追加の引数を渡すこともできます（例: `--incognito`）。
+サーバー起動時に自動的にブラウザーでアプリを開きます。値が文字列の場合、URL のパス名として使用されます。もしあなたの好きなブラウザーでアプリを開きたい場合、環境変数 `process.env.BROWSER`（例: `firefox`）を定義できます。また、`process.env.BROWSER_ARGS` を設定して、追加の引数を渡すこともできます（例: `--incognito`）。
 
 また、`BROWSER` と `BROWSER_ARGS` は `.env` ファイルで設定できる特別な環境変数です。詳しくは [`open` パッケージ](https://github.com/sindresorhus/open#app) を参照してください。
 
@@ -313,7 +313,7 @@ export default defineConfig({
 
 bundled-dev モードが有効な場合、[Rolldown のウォッチオプション](https://rolldown.rs/reference/InputOptions.watch)（`watcher.usePolling`、`watcher.pollInterval`、`watcher.useDebounce`、`watcher.debounceDuration`、`include`、`exclude` など）も受け付けます。chokidar 専用のオプションは、引き続き chokidar ウォッチャーで使用され、設定ファイルの依存関係や env ファイルなど、モジュールグラフの外にあるファイルの監視を続けます。
 
-Vite サーバーのウォッチャーはデフォルトで `root` を監視し、`.git/`、`node_modules/`、test-results/`、および Vite の `cacheDir` と `build.outDir` ディレクトリーをスキップします。監視されているファイルを更新すると Vite は HMR を適用し、必要な場合にのみページを更新します。
+Vite サーバーのウォッチャーはデフォルトで `root` を監視し、`.git/`、`node_modules/`、`test-results/`、および Vite の `cacheDir` と `build.outDir` ディレクトリーをスキップします。監視されているファイルを更新すると Vite は HMR を適用し、必要な場合にのみページを更新します。
 
 `null` に設定すると、ファイルは監視されません。[`server.watcher`](/guide/api-javascript.html#vitedevserver) は互換性のあるイベントエミッターを提供しますが、`add` または `unwatch` を呼び出しても効果はありません。
 
