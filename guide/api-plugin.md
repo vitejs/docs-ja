@@ -564,7 +564,7 @@ function versionCheckPlugin(): Plugin {
 
 これは以下を通じて利用できます：
 
-- `RenderedChunk`（例：`renderChunk` や `augmentChunkHash` において）
+- `RenderedChunk`（例：`renderChunk`、`renderBundle`、`augmentChunkHash` において）
 - `OutputChunk` と `OutputAsset`（例：`generateBundle` や `writeBundle` において）
 
 `viteMetadata` が提供するもの：
