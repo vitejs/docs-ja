@@ -463,6 +463,8 @@ Lightning CSS の設定。すべての変換オプションは [Lightning CSS �
 
 `.json` ファイルからの名前付きインポートをサポートするかどうか。
 
+インポート属性が有効な場合、この設定に関わらず、`with { type: 'json' }` を使用したインポートではデフォルトエクスポートのみが公開されます。
+
 ## json.stringify
 
 - **型:** `boolean | 'auto'`
