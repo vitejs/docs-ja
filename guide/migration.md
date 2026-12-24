@@ -96,111 +96,13 @@ const plugin = {
 }
 ```
 
-現在、Oxc トランスフォーマーはネイティブデコレーターの低レベル化をサポートしていません。これは仕様の進展を待っているためです（[oxc-project/oxc#9170](https://github.com/oxc-project/oxc/issues/9170) を参照）。
+::: info 標準デコレーターのサポート
 
-:::: details ネイティブデコレーターを低レベル化する回避策
+Oxc 0.164.0 / Rolldown 1.6.0 / Vite 8.4.6 より前のバージョンでは標準デコレーターがサポートされておらず、このページでは Babel または SWC のプラグインの使用を提案していました。現在はサポートされているため、これらのプラグインは削除できます。
 
-当面の間、[Babel](https://babeljs.io/) または [SWC](https://swc.rs/) を使用してネイティブデコレーターを低レベル化できます。
-
-**Babel を使用する場合:**
-
-::: code-group
-
-```bash [npm]
-$ npm install -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Yarn]
-$ yarn add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [pnpm]
-$ pnpm add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Bun]
-$ bun add -D @rolldown/plugin-babel @babel/plugin-proposal-decorators
-```
-
-```bash [Deno]
-$ deno add -D npm:@rolldown/plugin-babel npm:@babel/plugin-proposal-decorators
-```
+開発時に JS ファイル内の標準デコレーターを変換するには、これまでと同様に [`oxc.exclude: []`](/config/shared-options#oxc) を必ず設定してください。
 
 :::
-
-```ts [vite.config.ts]
-import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
-
-function decoratorPreset(options: Record<string, unknown>) {
-  return {
-    preset: () => ({
-      plugins: [['@babel/plugin-proposal-decorators', options]],
-    }),
-    rolldown: {
-      // ファイルにデコレーターが含まれている場合のみこの変換を実行する
-      filter: {
-        code: '@',
-      },
-    },
-  }
-}
-
-export default defineConfig({
-  plugins: [babel({ presets: [decoratorPreset({ version: '2023-11' })] })],
-})
-```
-
-**SWC を使用する場合:**
-
-::: code-group
-
-```bash [npm]
-$ npm install -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Yarn]
-$ yarn add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [pnpm]
-$ pnpm add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Bun]
-$ bun add -D @rollup/plugin-swc @swc/core
-```
-
-```bash [Deno]
-$ deno add -D npm:@rollup/plugin-swc npm:@swc/core
-```
-
-:::
-
-```js
-import swc from '@rollup/plugin-swc'
-import { defineConfig, withFilter } from 'vite'
-
-export default defineConfig({
-  // ...
-  plugins: [
-    withFilter(
-      swc({
-        swc: {
-          jsc: {
-            parser: { decorators: true, decoratorsBeforeExport: true },
-            transform: { decoratorVersion: '2023-11' },
-          },
-        },
-      }),
-      // ファイルにデコレーターが含まれている場合のみこの変換を実行する
-      { transform: { code: '@' } },
-    ),
-  ],
-})
-```
-
-::::
 
 #### esbuild フォールバック
 
