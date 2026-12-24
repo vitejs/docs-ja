@@ -77,6 +77,27 @@ import 'vite/client'
 import shaderString from './shader.glsl?raw'
 ```
 
+### インポート属性を使用したアセットのインポート
+
+アセットにインポート属性を使用するには、Vite の設定で `experimental.importAttributes` を有効にします。
+
+```js [vite.config.js]
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  experimental: {
+    importAttributes: true,
+  },
+})
+```
+
+`with { type: 'text' }` はファイルを UTF-8 文字列として読み込みます。`with { type: 'bytes' }` は生のバイト列を `Uint8Array` として読み込みます。どちらも内容をデフォルトエクスポートとして公開します。
+
+```js
+import text from './messages/en.txt' with { type: 'text' }
+import bytes from './payload.bin' with { type: 'bytes' }
+```
+
 ### スクリプトを Worker としてインポートする
 
 スクリプトは末尾に `?worker` もしくは `?sharedworker` を付与することで web workers としてインポートすることができます。

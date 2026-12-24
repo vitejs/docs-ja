@@ -404,6 +404,8 @@ import 'vite/client'
 import InlineWorker from './worker.js?worker&inline'
 ```
 
+`experimental.importAttributes` を有効にすると、アセットの内容を `with { type: 'text' }` で UTF-8 文字列として、または `with { type: 'bytes' }` で `Uint8Array` としてインポートすることもできます。
+
 詳しくは [静的アセットの取り扱い](./assets) を見てください。
 
 ## JSON
@@ -595,6 +597,19 @@ const modules = import.meta.glob('./dir/*.js', {
 })
 ```
 
+#### インポート属性
+
+`experimental.importAttributes` を有効にすると、`with` オプションを使用して、生成される各インポートに属性を渡すことができます。
+
+```js
+const loadMessages = import.meta.glob('./messages/*.txt', {
+  import: 'default',
+  with: { type: 'text' },
+})
+
+const english = await loadMessages['./messages/en.txt']()
+```
+
 #### ベースパス
 
 `base` オプションを使用して、インポートのベースパスを指定することもできます:
@@ -649,7 +664,7 @@ const modules = import.meta.glob('./dir/module*.js', {
 [glob import](#glob-import) と同様に、 Vite は変数を使った動的インポートをサポートしています。
 
 ```ts
-const module = await import(`./dir/${file}.js`)
+const module = await import(`./dir/${file}.js`, { with: { type: 'bytes' } })
 ```
 
 変数は 1 階層分のファイル名しか表さない点に注意してください。`file` が `'foo/bar'` の場合、インポートは失敗します。より高度な使い方をしたい場合は、[glob import](#glob-import) の機能を使うことができます。
@@ -659,6 +674,7 @@ const module = await import(`./dir/${file}.js`)
 - インポートは `./`、`../`、`#` のいずれかで始まる必要があります: ``import(`./dir/${foo}.js`)`` は有効ですが、``import(`${foo}.js`)`` は無効です。
 - インポートはファイル拡張子で終わる必要があります: ``import(`./dir/${foo}.js`)`` は有効ですが、``import(`./dir/${foo}`)`` は無効です。
 - 自身のディレクトリーへのインポートはファイル名パターンを指定する必要があります: ``import(`./prefix-${foo}.js`)`` は有効ですが、``import(`./${foo}.js`)`` は無効です。
+- `with` オプションは、文字列リテラルの値のみを含むオブジェクトリテラルである必要があります。
 
 これらのルールは、バンドルされることを意図していないファイルを誤ってインポートすることを防ぐために強制されています。たとえば、これらのルールがなければ、`import(foo)` はファイルシステム内のすべてのファイルをバンドルしてしまいます。
 
