@@ -315,7 +315,37 @@ dist/my-lib.umd.cjs 0.30 kB / gzip: 0.16 kB
 - 生成されたハッシュ付きのアセット（JS や CSS や画像などのほかのファイル）
 - コピーされた[パブリックファイル](assets.md#the-public-directory)
 
-このような事例では単一の静的な [base](#public-base-path) だけでは不十分です。Vite は `experimental.renderBuiltUrl` により、高度なベースパスの設定に対する実験的なサポートを提供します。
+このような事例では単一の静的な [base](#public-base-path) だけでは不十分です。実験的な `renderBuiltUrl` プラグインフックを使用すると、ビルド時に、ビルドされた URL を変更できます。
+
+```ts
+import type { Plugin } from 'vite'
+
+const publicCdn: Plugin = {
+  name: 'public-cdn',
+  renderBuiltUrl: {
+    filter: { type: ['public'] },
+    handler(specifier) {
+      if (specifier.type === 'url') {
+        return {
+          type: 'url',
+          value: {
+            ...specifier.value,
+            protocol: 'https:',
+            hostname: 'cdn.example.com',
+          },
+        }
+      }
+      return specifier
+    },
+  },
+}
+```
+
+マッチした各フックは、直前のフックの結果を受け取ります。フックのコンテキストは、現在のビルド環境を `this.environment` として公開します。URL のパス名とフラグメントには、URL エンコードされた形式が使用されます。クエリーパラメーターの読み取りと更新には `searchParams` を使用してください。
+
+出力されたチャンク間のインポートと再エクスポートを絞り込むには `static-import` を、出力されたチャンク間のリテラルの動的インポートを絞り込むには `dynamic-import` を使用します。Vite は、書き換えられた指定子をモジュールプリロードと、生成されたチャンクのインポートマップにも引き継ぎます。JavaScript では、`hostId` は出力チャンクのファイル名であり、ハッシュのプレースホルダーがまだ含まれている場合があります。
+
+Vite は `experimental.renderBuiltUrl` 設定オプションもサポートしています。設定されている場合は、プラグインフックよりも優先されます。
 
 ```ts twoslash
 import type { UserConfig } from 'vite'

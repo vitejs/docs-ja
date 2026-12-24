@@ -64,7 +64,7 @@ modulePreload: {
 }
 ```
 
-解決された依存関係のパスは、さらに [`experimental.renderBuiltUrl`](../guide/build.md#advanced-base-options) を使って変更できます。
+解決された依存関係のパスは、さらに [`renderBuiltUrl` プラグインフックまたは `experimental.renderBuiltUrl` 設定オプション](../guide/build.md#advanced-base-options)を使って変更できます。
 
 ## build.polyfillModulePreload
 
