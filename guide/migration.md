@@ -205,6 +205,57 @@ export default defineConfig({
 
 オブジェクト形式の `output.manualChunks` オプションはサポートされなくなりました。関数形式の `output.manualChunks` は非推奨です。Rolldown にはより柔軟な [`codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting) オプションがあります。`codeSplitting` の詳細については、Rolldown のドキュメントを参照してください: [Manual Code Splitting - Rolldown](https://rolldown.rs/in-depth/manual-code-splitting)。
 
+### `build.rollupOptions.output.experimentalMinChunkSize` オプションの削除
+
+`build.rollupOptions.output.experimentalMinChunkSize` オプションはサポートされなくなりました。Rolldown には、小さなチャンクを同じ方法でマージするオプションはありません（`codeSplitting.minSize` はチャンクをマージするものではなく、小さすぎる `groups` をスキップするだけです）。小さなファイルが多数生成されるのを避けるためにこのオプションを使用していた場合は、代わりに [`codeSplitting.inlineChunks`](https://rolldown.rs/in-depth/inline-chunks)（Vite 8.4.4 以降）を使用できます。これは、小さな共有チャンクを、それをインポートしているチャンクにコピーします。
+
+設定でまだ `build.rollupOptions` を使用している場合は、まず `build.rolldownOptions` に名前を変更してください。両方が設定されている場合、Vite は警告なしに `rollupOptions` を無視します。
+
+単一の HTML ページを持つアプリの場合は、次の設定から始めてください:
+
+```js
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // 10 KiB（ミニファイ前）より小さい共有チャンクを
+          // それをインポートしているチャンクにコピーする
+          inlineChunks: {
+            maxSize: 10 * 1024,
+            // スタイルを含むチャンクは分離したままにする
+            // コピーすると、優先されるスタイルルールが変わる可能性があるため
+            exclude:
+              /\.(css|scss|sass|less|styl|stylus|pcss|postcss|sss)(\?|$)/,
+          },
+          groups: [
+            // 起動時に必要なコードをまとめておく
+            {
+              name: 'initial',
+              tags: ['$initial'],
+              includeDependenciesRecursively: false,
+            },
+          ],
+        },
+      },
+    },
+  },
+})
+```
+
+以前の `experimentalMinChunkSize` の値はそのまま引き継げないため、10 KiB から始めて、ページが読み込むファイル数を比較してください。最初のページで読み込まれるファイルが少し増える可能性があるため、他のページも確認してください。
+
+アプリによっては異なる設定が必要です:
+
+- **スタイルを持つ共有コンポーネント:** `exclude` によって、これらは別々のファイルのままになります。スタイルが[ルールの順序に依存](https://rolldown.rs/in-depth/inline-chunks#plugins)していない場合は、`exclude` を削除することで、ページが読み込むファイルを減らせます。
+- **既存の `manualChunks` または `groups`:** `codeSplitting` が設定されている場合、`manualChunks` は無視されます。`manualChunks` 関数を維持するには、`{ name: manualChunks }` のようにグループとして追加してください。`initial` グループは起動時に読み込まれるモジュールを取り込んでしまうため、このグループやベンダー用のグループは `initial` グループより前に配置してください。
+- **アイコンなど、`import()` で読み込まれる多数の小さなモジュール:** `inlineChunks` はこれらをマージしません。すべてまとめて読み込んでも問題ない場合は、`initial` グループの後にそれら用のグループを追加してください。例: `{ name: 'icons', test: /[\\/]icons[\\/]/, includeDependenciesRecursively: false }`
+- **複数の HTML ページ:** `initial` グループを削除してください。このグループがあると、すべてのページが全ページ分の起動コードを読み込むことになります。
+- **SSR またはライブラリーのビルド:** [`inlineChunks` の要件](https://rolldown.rs/in-depth/inline-chunks#usage)を満たさないため、この設定ではビルドが失敗します。SSR を使用するアプリの場合は、代わりに `environments.client.build.rolldownOptions` でこれらのオプションを設定してください。ライブラリーにはこの設定を使用しないでください。
+- **SvelteKit や React Router のフレームワークモードなどのメタフレームワーク:** この設定によってビルドが失敗する可能性があります。チャンクの分割方法の設定については、そのフレームワークのドキュメントを参照してください。
+
 ### `build()` が `BundleError` をスロー
 
 _この変更は JS API ユーザーにのみ影響します。_
